@@ -1,0 +1,37 @@
+/* As 3 linhas abaixo são obrigatórias: dizem ao Tailwind para gerar
+   as classes utilitárias (bg-red-500, flex, p-4, etc). Sem elas,
+   nenhuma classe do Tailwind funciona. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos globais que não fazem sentido como classes utilitárias
+   isoladas (seleção de texto, scroll suave, etc). */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0c0710;
+  font-family: 'EB Garamond', serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #8b4fd9;
+  color: #0c0710;
+}
+
+/* Respeita quem prefere menos animação no sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Textura de "ruído" usada como camada de atmosfera sobre a página */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
